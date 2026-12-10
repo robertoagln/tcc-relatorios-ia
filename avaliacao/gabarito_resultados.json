@@ -1,0 +1,1503 @@
+[
+  {
+    "id": "F01",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram feitos no total?",
+    "linhas": 1,
+    "campos": [
+      "total_pedidos"
+    ],
+    "ms": 5,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "total_pedidos": 99441
+      }
+    ],
+    "resultado": [
+      {
+        "total_pedidos": 99441
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram entregues?",
+    "linhas": 1,
+    "campos": [
+      "pedidos_entregues"
+    ],
+    "ms": 6.7,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "pedidos_entregues": 96478
+      }
+    ],
+    "resultado": [
+      {
+        "pedidos_entregues": 96478
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "nivel": "Fácil",
+    "pergunta": "Quais são as formas de pagamento mais usadas?",
+    "linhas": 5,
+    "campos": [
+      "forma_pagamento",
+      "quantidade"
+    ],
+    "ms": 9.2,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "forma_pagamento": "credit_card",
+        "quantidade": 76795
+      },
+      {
+        "forma_pagamento": "boleto",
+        "quantidade": 19784
+      },
+      {
+        "forma_pagamento": "voucher",
+        "quantidade": 5775
+      },
+      {
+        "forma_pagamento": "debit_card",
+        "quantidade": 1529
+      },
+      {
+        "forma_pagamento": "not_defined",
+        "quantidade": 3
+      }
+    ],
+    "resultado": [
+      {
+        "forma_pagamento": "credit_card",
+        "quantidade": 76795
+      },
+      {
+        "forma_pagamento": "boleto",
+        "quantidade": 19784
+      },
+      {
+        "forma_pagamento": "voucher",
+        "quantidade": 5775
+      },
+      {
+        "forma_pagamento": "debit_card",
+        "quantidade": 1529
+      },
+      {
+        "forma_pagamento": "not_defined",
+        "quantidade": 3
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "nivel": "Fácil",
+    "pergunta": "Qual é a nota média das avaliações dos clientes?",
+    "linhas": 1,
+    "campos": [
+      "nota_media"
+    ],
+    "ms": 8.1,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "nota_media": 4.07
+      }
+    ],
+    "resultado": [
+      {
+        "nota_media": 4.07
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "nivel": "Fácil",
+    "pergunta": "Quantos clientes diferentes já compraram na loja?",
+    "linhas": 1,
+    "campos": [
+      "clientes"
+    ],
+    "ms": 8.4,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "clientes": 96096
+      }
+    ],
+    "resultado": [
+      {
+        "clientes": 96096
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram feitos em cada mês de 2017?",
+    "linhas": 12,
+    "campos": [
+      "mes",
+      "pedidos"
+    ],
+    "ms": 6.1,
+    "visualizacao": "linha",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "mes": "2017-01-01T00:00:00.000Z",
+        "pedidos": 800
+      },
+      {
+        "mes": "2017-02-01T00:00:00.000Z",
+        "pedidos": 1780
+      },
+      {
+        "mes": "2017-03-01T00:00:00.000Z",
+        "pedidos": 2682
+      },
+      {
+        "mes": "2017-04-01T00:00:00.000Z",
+        "pedidos": 2404
+      },
+      {
+        "mes": "2017-05-01T00:00:00.000Z",
+        "pedidos": 3700
+      }
+    ],
+    "resultado": [
+      {
+        "mes": "2017-01-01T00:00:00.000Z",
+        "pedidos": 800
+      },
+      {
+        "mes": "2017-02-01T00:00:00.000Z",
+        "pedidos": 1780
+      },
+      {
+        "mes": "2017-03-01T00:00:00.000Z",
+        "pedidos": 2682
+      },
+      {
+        "mes": "2017-04-01T00:00:00.000Z",
+        "pedidos": 2404
+      },
+      {
+        "mes": "2017-05-01T00:00:00.000Z",
+        "pedidos": 3700
+      },
+      {
+        "mes": "2017-06-01T00:00:00.000Z",
+        "pedidos": 3245
+      },
+      {
+        "mes": "2017-07-01T00:00:00.000Z",
+        "pedidos": 4026
+      },
+      {
+        "mes": "2017-08-01T00:00:00.000Z",
+        "pedidos": 4331
+      },
+      {
+        "mes": "2017-09-01T00:00:00.000Z",
+        "pedidos": 4285
+      },
+      {
+        "mes": "2017-10-01T00:00:00.000Z",
+        "pedidos": 4631
+      },
+      {
+        "mes": "2017-11-01T00:00:00.000Z",
+        "pedidos": 7544
+      },
+      {
+        "mes": "2017-12-01T00:00:00.000Z",
+        "pedidos": 5673
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "nivel": "Fácil",
+    "pergunta": "Quais são os 10 estados com mais clientes?",
+    "linhas": 10,
+    "campos": [
+      "estado",
+      "clientes"
+    ],
+    "ms": 108.3,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "SP",
+        "clientes": 40302
+      },
+      {
+        "estado": "RJ",
+        "clientes": 12384
+      },
+      {
+        "estado": "MG",
+        "clientes": 11259
+      },
+      {
+        "estado": "RS",
+        "clientes": 5277
+      },
+      {
+        "estado": "PR",
+        "clientes": 4882
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "SP",
+        "clientes": 40302
+      },
+      {
+        "estado": "RJ",
+        "clientes": 12384
+      },
+      {
+        "estado": "MG",
+        "clientes": 11259
+      },
+      {
+        "estado": "RS",
+        "clientes": 5277
+      },
+      {
+        "estado": "PR",
+        "clientes": 4882
+      },
+      {
+        "estado": "SC",
+        "clientes": 3534
+      },
+      {
+        "estado": "BA",
+        "clientes": 3277
+      },
+      {
+        "estado": "DF",
+        "clientes": 2075
+      },
+      {
+        "estado": "ES",
+        "clientes": 1964
+      },
+      {
+        "estado": "GO",
+        "clientes": 1952
+      }
+    ]
+  },
+  {
+    "id": "M01",
+    "nivel": "Médio",
+    "pergunta": "Qual foi o faturamento total em 2017?",
+    "linhas": 1,
+    "campos": [
+      "faturamento"
+    ],
+    "ms": 30.1,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "faturamento": 5962902.01
+      }
+    ],
+    "resultado": [
+      {
+        "faturamento": 5962902.01
+      }
+    ]
+  },
+  {
+    "id": "M02",
+    "nivel": "Médio",
+    "pergunta": "Quais são as dez categorias de produto que mais faturaram?",
+    "linhas": 10,
+    "campos": [
+      "categoria",
+      "faturamento"
+    ],
+    "ms": 63.2,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "categoria": "beleza_saude",
+        "faturamento": 1233131.72
+      },
+      {
+        "categoria": "relogios_presentes",
+        "faturamento": 1166176.98
+      },
+      {
+        "categoria": "cama_mesa_banho",
+        "faturamento": 1023434.76
+      },
+      {
+        "categoria": "esporte_lazer",
+        "faturamento": 954852.55
+      },
+      {
+        "categoria": "informatica_acessorios",
+        "faturamento": 888724.61
+      }
+    ],
+    "resultado": [
+      {
+        "categoria": "beleza_saude",
+        "faturamento": 1233131.72
+      },
+      {
+        "categoria": "relogios_presentes",
+        "faturamento": 1166176.98
+      },
+      {
+        "categoria": "cama_mesa_banho",
+        "faturamento": 1023434.76
+      },
+      {
+        "categoria": "esporte_lazer",
+        "faturamento": 954852.55
+      },
+      {
+        "categoria": "informatica_acessorios",
+        "faturamento": 888724.61
+      },
+      {
+        "categoria": "moveis_decoracao",
+        "faturamento": 711927.69
+      },
+      {
+        "categoria": "utilidades_domesticas",
+        "faturamento": 615628.69
+      },
+      {
+        "categoria": "cool_stuff",
+        "faturamento": 610204.1
+      },
+      {
+        "categoria": "automotivo",
+        "faturamento": 578966.65
+      },
+      {
+        "categoria": "brinquedos",
+        "faturamento": 471286.48
+      }
+    ]
+  },
+  {
+    "id": "M03",
+    "nivel": "Médio",
+    "pergunta": "Qual é o ticket médio por estado do cliente?",
+    "linhas": 27,
+    "campos": [
+      "estado",
+      "ticket_medio"
+    ],
+    "ms": 235.4,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "PB",
+        "ticket_medio": 217.77
+      },
+      {
+        "estado": "AP",
+        "ticket_medio": 199.62
+      },
+      {
+        "estado": "AC",
+        "ticket_medio": 199.14
+      },
+      {
+        "estado": "AL",
+        "ticket_medio": 198.63
+      },
+      {
+        "estado": "RO",
+        "ticket_medio": 187.99
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "PB",
+        "ticket_medio": 217.77
+      },
+      {
+        "estado": "AP",
+        "ticket_medio": 199.62
+      },
+      {
+        "estado": "AC",
+        "ticket_medio": 199.14
+      },
+      {
+        "estado": "AL",
+        "ticket_medio": 198.63
+      },
+      {
+        "estado": "RO",
+        "ticket_medio": 187.99
+      },
+      {
+        "estado": "PA",
+        "ticket_medio": 184.43
+      },
+      {
+        "estado": "PI",
+        "ticket_medio": 177.99
+      },
+      {
+        "estado": "TO",
+        "ticket_medio": 176.65
+      },
+      {
+        "estado": "RN",
+        "ticket_medio": 173.22
+      },
+      {
+        "estado": "RR",
+        "ticket_medio": 172.13
+      },
+      {
+        "estado": "CE",
+        "ticket_medio": 171.82
+      },
+      {
+        "estado": "MT",
+        "ticket_medio": 171.77
+      },
+      {
+        "estado": "SE",
+        "ticket_medio": 168.88
+      },
+      {
+        "estado": "MS",
+        "ticket_medio": 164.66
+      },
+      {
+        "estado": "MA",
+        "ticket_medio": 163.19
+      },
+      {
+        "estado": "PE",
+        "ticket_medio": 158.12
+      },
+      {
+        "estado": "AM",
+        "ticket_medio": 152.8
+      },
+      {
+        "estado": "BA",
+        "ticket_medio": 151.59
+      },
+      {
+        "estado": "GO",
+        "ticket_medio": 144.53
+      },
+      {
+        "estado": "SC",
+        "ticket_medio": 142.98
+      },
+      {
+        "estado": "DF",
+        "ticket_medio": 142.55
+      },
+      {
+        "estado": "RJ",
+        "ticket_medio": 142.48
+      },
+      {
+        "estado": "MG",
+        "ticket_medio": 136.73
+      },
+      {
+        "estado": "RS",
+        "ticket_medio": 136.37
+      },
+      {
+        "estado": "PR",
+        "ticket_medio": 135.3
+      },
+      {
+        "estado": "ES",
+        "ticket_medio": 134.66
+      },
+      {
+        "estado": "SP",
+        "ticket_medio": 125.12
+      }
+    ]
+  },
+  {
+    "id": "M04",
+    "nivel": "Médio",
+    "pergunta": "Qual foi o faturamento de cada mês de 2018?",
+    "linhas": 8,
+    "campos": [
+      "mes",
+      "faturamento"
+    ],
+    "ms": 158.9,
+    "visualizacao": "linha",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "mes": "2018-01-01T00:00:00.000Z",
+        "faturamento": 924645
+      },
+      {
+        "mes": "2018-02-01T00:00:00.000Z",
+        "faturamento": 826437.13
+      },
+      {
+        "mes": "2018-03-01T00:00:00.000Z",
+        "faturamento": 953356.25
+      },
+      {
+        "mes": "2018-04-01T00:00:00.000Z",
+        "faturamento": 973534.09
+      },
+      {
+        "mes": "2018-05-01T00:00:00.000Z",
+        "faturamento": 977544.69
+      }
+    ],
+    "resultado": [
+      {
+        "mes": "2018-01-01T00:00:00.000Z",
+        "faturamento": 924645
+      },
+      {
+        "mes": "2018-02-01T00:00:00.000Z",
+        "faturamento": 826437.13
+      },
+      {
+        "mes": "2018-03-01T00:00:00.000Z",
+        "faturamento": 953356.25
+      },
+      {
+        "mes": "2018-04-01T00:00:00.000Z",
+        "faturamento": 973534.09
+      },
+      {
+        "mes": "2018-05-01T00:00:00.000Z",
+        "faturamento": 977544.69
+      },
+      {
+        "mes": "2018-06-01T00:00:00.000Z",
+        "faturamento": 856077.86
+      },
+      {
+        "mes": "2018-07-01T00:00:00.000Z",
+        "faturamento": 867953.46
+      },
+      {
+        "mes": "2018-08-01T00:00:00.000Z",
+        "faturamento": 838576.64
+      }
+    ]
+  },
+  {
+    "id": "M05",
+    "nivel": "Médio",
+    "pergunta": "Quais são os 10 vendedores que mais faturaram e de qual cidade eles são?",
+    "linhas": 10,
+    "campos": [
+      "vendedor",
+      "cidade",
+      "faturamento"
+    ],
+    "ms": 61.7,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "vendedor": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "cidade": "guariba",
+        "faturamento": 226987.93
+      },
+      {
+        "vendedor": "53243585a1d6dc2643021fd1853d8905",
+        "cidade": "lauro de freitas",
+        "faturamento": 217940.44
+      },
+      {
+        "vendedor": "4a3ca9315b744ce9f8e9374361493884",
+        "cidade": "ibitinga",
+        "faturamento": 196882.12
+      },
+      {
+        "vendedor": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "cidade": "sumare",
+        "faturamento": 190917.14
+      },
+      {
+        "vendedor": "7c67e1448b00f6e969d365cea6b010ab",
+        "cidade": "itaquaquecetuba",
+        "faturamento": 186570.05
+      }
+    ],
+    "resultado": [
+      {
+        "vendedor": "4869f7a5dfa277a7dca6462dcf3b52b2",
+        "cidade": "guariba",
+        "faturamento": 226987.93
+      },
+      {
+        "vendedor": "53243585a1d6dc2643021fd1853d8905",
+        "cidade": "lauro de freitas",
+        "faturamento": 217940.44
+      },
+      {
+        "vendedor": "4a3ca9315b744ce9f8e9374361493884",
+        "cidade": "ibitinga",
+        "faturamento": 196882.12
+      },
+      {
+        "vendedor": "fa1c13f2614d7b5c4749cbc52fecda94",
+        "cidade": "sumare",
+        "faturamento": 190917.14
+      },
+      {
+        "vendedor": "7c67e1448b00f6e969d365cea6b010ab",
+        "cidade": "itaquaquecetuba",
+        "faturamento": 186570.05
+      },
+      {
+        "vendedor": "7e93a43ef30c4f03f38b393420bc753a",
+        "cidade": "barueri",
+        "faturamento": 165981.49
+      },
+      {
+        "vendedor": "da8622b14eb17ae2831f4ac5b9dab84a",
+        "cidade": "piracicaba",
+        "faturamento": 159816.87
+      },
+      {
+        "vendedor": "7a67c85e85bb2ce8582c35f2203ad736",
+        "cidade": "sao paulo",
+        "faturamento": 139658.69
+      },
+      {
+        "vendedor": "1025f0e2d44d7041d6cf58b6550e0bfa",
+        "cidade": "sao paulo",
+        "faturamento": 138208.56
+      },
+      {
+        "vendedor": "955fee9216a65b617aa5c0531780ce60",
+        "cidade": "sao paulo",
+        "faturamento": 131836.71
+      }
+    ]
+  },
+  {
+    "id": "M06",
+    "nivel": "Médio",
+    "pergunta": "Qual é o valor médio do frete por estado do cliente?",
+    "linhas": 27,
+    "campos": [
+      "estado",
+      "frete_medio"
+    ],
+    "ms": 76.5,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "RR",
+        "frete_medio": 42.98
+      },
+      {
+        "estado": "PB",
+        "frete_medio": 42.72
+      },
+      {
+        "estado": "RO",
+        "frete_medio": 41.07
+      },
+      {
+        "estado": "AC",
+        "frete_medio": 40.07
+      },
+      {
+        "estado": "PI",
+        "frete_medio": 39.15
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "RR",
+        "frete_medio": 42.98
+      },
+      {
+        "estado": "PB",
+        "frete_medio": 42.72
+      },
+      {
+        "estado": "RO",
+        "frete_medio": 41.07
+      },
+      {
+        "estado": "AC",
+        "frete_medio": 40.07
+      },
+      {
+        "estado": "PI",
+        "frete_medio": 39.15
+      },
+      {
+        "estado": "MA",
+        "frete_medio": 38.26
+      },
+      {
+        "estado": "TO",
+        "frete_medio": 37.25
+      },
+      {
+        "estado": "SE",
+        "frete_medio": 36.65
+      },
+      {
+        "estado": "AL",
+        "frete_medio": 35.84
+      },
+      {
+        "estado": "PA",
+        "frete_medio": 35.83
+      },
+      {
+        "estado": "RN",
+        "frete_medio": 35.65
+      },
+      {
+        "estado": "AP",
+        "frete_medio": 34.01
+      },
+      {
+        "estado": "AM",
+        "frete_medio": 33.21
+      },
+      {
+        "estado": "PE",
+        "frete_medio": 32.92
+      },
+      {
+        "estado": "CE",
+        "frete_medio": 32.71
+      },
+      {
+        "estado": "MT",
+        "frete_medio": 28.17
+      },
+      {
+        "estado": "BA",
+        "frete_medio": 26.36
+      },
+      {
+        "estado": "MS",
+        "frete_medio": 23.37
+      },
+      {
+        "estado": "GO",
+        "frete_medio": 22.77
+      },
+      {
+        "estado": "ES",
+        "frete_medio": 22.06
+      },
+      {
+        "estado": "RS",
+        "frete_medio": 21.74
+      },
+      {
+        "estado": "SC",
+        "frete_medio": 21.47
+      },
+      {
+        "estado": "DF",
+        "frete_medio": 21.04
+      },
+      {
+        "estado": "RJ",
+        "frete_medio": 20.96
+      },
+      {
+        "estado": "MG",
+        "frete_medio": 20.63
+      },
+      {
+        "estado": "PR",
+        "frete_medio": 20.53
+      },
+      {
+        "estado": "SP",
+        "frete_medio": 15.15
+      }
+    ]
+  },
+  {
+    "id": "M07",
+    "nivel": "Médio",
+    "pergunta": "Quantos pedidos foram pagos no cartão de crédito em mais de uma parcela?",
+    "linhas": 1,
+    "campos": [
+      "pedidos_parcelados"
+    ],
+    "ms": 30,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "pedidos_parcelados": 51170
+      }
+    ],
+    "resultado": [
+      {
+        "pedidos_parcelados": 51170
+      }
+    ]
+  },
+  {
+    "id": "D01",
+    "nivel": "Difícil",
+    "pergunta": "Qual é o percentual de pedidos entregues com atraso em cada estado?",
+    "linhas": 27,
+    "campos": [
+      "estado",
+      "percentual_atraso"
+    ],
+    "ms": 41.4,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "AL",
+        "percentual_atraso": 23.93
+      },
+      {
+        "estado": "MA",
+        "percentual_atraso": 19.67
+      },
+      {
+        "estado": "PI",
+        "percentual_atraso": 15.97
+      },
+      {
+        "estado": "CE",
+        "percentual_atraso": 15.32
+      },
+      {
+        "estado": "SE",
+        "percentual_atraso": 15.22
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "AL",
+        "percentual_atraso": 23.93
+      },
+      {
+        "estado": "MA",
+        "percentual_atraso": 19.67
+      },
+      {
+        "estado": "PI",
+        "percentual_atraso": 15.97
+      },
+      {
+        "estado": "CE",
+        "percentual_atraso": 15.32
+      },
+      {
+        "estado": "SE",
+        "percentual_atraso": 15.22
+      },
+      {
+        "estado": "BA",
+        "percentual_atraso": 14.04
+      },
+      {
+        "estado": "RJ",
+        "percentual_atraso": 13.47
+      },
+      {
+        "estado": "TO",
+        "percentual_atraso": 12.77
+      },
+      {
+        "estado": "PA",
+        "percentual_atraso": 12.37
+      },
+      {
+        "estado": "ES",
+        "percentual_atraso": 12.23
+      },
+      {
+        "estado": "RR",
+        "percentual_atraso": 12.2
+      },
+      {
+        "estado": "MS",
+        "percentual_atraso": 11.55
+      },
+      {
+        "estado": "PB",
+        "percentual_atraso": 11.03
+      },
+      {
+        "estado": "PE",
+        "percentual_atraso": 10.8
+      },
+      {
+        "estado": "RN",
+        "percentual_atraso": 10.76
+      },
+      {
+        "estado": "SC",
+        "percentual_atraso": 9.76
+      },
+      {
+        "estado": "GO",
+        "percentual_atraso": 8.18
+      },
+      {
+        "estado": "RS",
+        "percentual_atraso": 7.15
+      },
+      {
+        "estado": "DF",
+        "percentual_atraso": 7.07
+      },
+      {
+        "estado": "MT",
+        "percentual_atraso": 6.77
+      },
+      {
+        "estado": "SP",
+        "percentual_atraso": 5.89
+      },
+      {
+        "estado": "MG",
+        "percentual_atraso": 5.61
+      },
+      {
+        "estado": "PR",
+        "percentual_atraso": 5
+      },
+      {
+        "estado": "AP",
+        "percentual_atraso": 4.48
+      },
+      {
+        "estado": "AM",
+        "percentual_atraso": 4.14
+      },
+      {
+        "estado": "AC",
+        "percentual_atraso": 3.75
+      },
+      {
+        "estado": "RO",
+        "percentual_atraso": 2.88
+      }
+    ]
+  },
+  {
+    "id": "D02",
+    "nivel": "Difícil",
+    "pergunta": "Quais categorias de produto têm a pior nota média de avaliação, considerando só as que têm pelo menos 100 avaliações?",
+    "linhas": 10,
+    "campos": [
+      "categoria",
+      "nota_media",
+      "avaliacoes"
+    ],
+    "ms": 67.4,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "categoria": "moveis_escritorio",
+        "nota_media": 3.48,
+        "avaliacoes": 1701
+      },
+      {
+        "categoria": "fashion_roupa_masculina",
+        "nota_media": 3.62,
+        "avaliacoes": 132
+      },
+      {
+        "categoria": "telefonia_fixa",
+        "nota_media": 3.67,
+        "avaliacoes": 265
+      },
+      {
+        "categoria": "audio",
+        "nota_media": 3.81,
+        "avaliacoes": 365
+      },
+      {
+        "categoria": null,
+        "nota_media": 3.82,
+        "avaliacoes": 1612
+      }
+    ],
+    "resultado": [
+      {
+        "categoria": "moveis_escritorio",
+        "nota_media": 3.48,
+        "avaliacoes": 1701
+      },
+      {
+        "categoria": "fashion_roupa_masculina",
+        "nota_media": 3.62,
+        "avaliacoes": 132
+      },
+      {
+        "categoria": "telefonia_fixa",
+        "nota_media": 3.67,
+        "avaliacoes": 265
+      },
+      {
+        "categoria": "audio",
+        "nota_media": 3.81,
+        "avaliacoes": 365
+      },
+      {
+        "categoria": null,
+        "nota_media": 3.82,
+        "avaliacoes": 1612
+      },
+      {
+        "categoria": "construcao_ferramentas_seguranca",
+        "nota_media": 3.83,
+        "avaliacoes": 194
+      },
+      {
+        "categoria": "casa_conforto",
+        "nota_media": 3.83,
+        "avaliacoes": 437
+      },
+      {
+        "categoria": "cama_mesa_banho",
+        "nota_media": 3.87,
+        "avaliacoes": 11272
+      },
+      {
+        "categoria": "moveis_sala",
+        "nota_media": 3.89,
+        "avaliacoes": 507
+      },
+      {
+        "categoria": "moveis_decoracao",
+        "nota_media": 3.89,
+        "avaliacoes": 8416
+      }
+    ]
+  },
+  {
+    "id": "D03",
+    "nivel": "Difícil",
+    "pergunta": "Qual é o tempo médio de entrega, em dias, para cada estado?",
+    "linhas": 27,
+    "campos": [
+      "estado",
+      "dias_entrega"
+    ],
+    "ms": 50.8,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "RR",
+        "dias_entrega": 29.4
+      },
+      {
+        "estado": "AP",
+        "dias_entrega": 27.2
+      },
+      {
+        "estado": "AM",
+        "dias_entrega": 26.4
+      },
+      {
+        "estado": "AL",
+        "dias_entrega": 24.5
+      },
+      {
+        "estado": "PA",
+        "dias_entrega": 23.8
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "RR",
+        "dias_entrega": 29.4
+      },
+      {
+        "estado": "AP",
+        "dias_entrega": 27.2
+      },
+      {
+        "estado": "AM",
+        "dias_entrega": 26.4
+      },
+      {
+        "estado": "AL",
+        "dias_entrega": 24.5
+      },
+      {
+        "estado": "PA",
+        "dias_entrega": 23.8
+      },
+      {
+        "estado": "MA",
+        "dias_entrega": 21.6
+      },
+      {
+        "estado": "SE",
+        "dias_entrega": 21.5
+      },
+      {
+        "estado": "CE",
+        "dias_entrega": 21.3
+      },
+      {
+        "estado": "AC",
+        "dias_entrega": 21
+      },
+      {
+        "estado": "PB",
+        "dias_entrega": 20.4
+      },
+      {
+        "estado": "PI",
+        "dias_entrega": 19.5
+      },
+      {
+        "estado": "RO",
+        "dias_entrega": 19.4
+      },
+      {
+        "estado": "BA",
+        "dias_entrega": 19.3
+      },
+      {
+        "estado": "RN",
+        "dias_entrega": 19.3
+      },
+      {
+        "estado": "PE",
+        "dias_entrega": 18.4
+      },
+      {
+        "estado": "MT",
+        "dias_entrega": 18.1
+      },
+      {
+        "estado": "TO",
+        "dias_entrega": 17.7
+      },
+      {
+        "estado": "ES",
+        "dias_entrega": 15.8
+      },
+      {
+        "estado": "GO",
+        "dias_entrega": 15.6
+      },
+      {
+        "estado": "MS",
+        "dias_entrega": 15.6
+      },
+      {
+        "estado": "RS",
+        "dias_entrega": 15.3
+      },
+      {
+        "estado": "RJ",
+        "dias_entrega": 15.3
+      },
+      {
+        "estado": "SC",
+        "dias_entrega": 15
+      },
+      {
+        "estado": "DF",
+        "dias_entrega": 13
+      },
+      {
+        "estado": "PR",
+        "dias_entrega": 12
+      },
+      {
+        "estado": "MG",
+        "dias_entrega": 12
+      },
+      {
+        "estado": "SP",
+        "dias_entrega": 8.8
+      }
+    ]
+  },
+  {
+    "id": "D04",
+    "nivel": "Difícil",
+    "pergunta": "A nota média dos pedidos entregues com atraso é diferente da nota dos pedidos entregues no prazo?",
+    "linhas": 2,
+    "campos": [
+      "situacao",
+      "nota_media",
+      "avaliacoes"
+    ],
+    "ms": 226,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "situacao": "Com atraso",
+        "nota_media": 2.55,
+        "avaliacoes": 7865
+      },
+      {
+        "situacao": "No prazo",
+        "nota_media": 4.28,
+        "avaliacoes": 89142
+      }
+    ],
+    "resultado": [
+      {
+        "situacao": "Com atraso",
+        "nota_media": 2.55,
+        "avaliacoes": 7865
+      },
+      {
+        "situacao": "No prazo",
+        "nota_media": 4.28,
+        "avaliacoes": 89142
+      }
+    ]
+  },
+  {
+    "id": "D05",
+    "nivel": "Difícil",
+    "pergunta": "Quantos clientes compraram mais de uma vez?",
+    "linhas": 1,
+    "campos": [
+      "clientes_recorrentes"
+    ],
+    "ms": 157.4,
+    "visualizacao": "indicador",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "clientes_recorrentes": 2997
+      }
+    ],
+    "resultado": [
+      {
+        "clientes_recorrentes": 2997
+      }
+    ]
+  },
+  {
+    "id": "D06",
+    "nivel": "Difícil",
+    "pergunta": "Qual é a categoria de produto mais vendida, em quantidade de itens, em cada estado?",
+    "linhas": 27,
+    "campos": [
+      "estado",
+      "categoria",
+      "itens"
+    ],
+    "ms": 99.5,
+    "visualizacao": "barras",
+    "fluxo_ok": true,
+    "amostra": [
+      {
+        "estado": "AC",
+        "categoria": "moveis_decoracao",
+        "itens": 12
+      },
+      {
+        "estado": "AL",
+        "categoria": "beleza_saude",
+        "itens": 63
+      },
+      {
+        "estado": "AM",
+        "categoria": "beleza_saude",
+        "itens": 20
+      },
+      {
+        "estado": "AP",
+        "categoria": "beleza_saude",
+        "itens": 10
+      },
+      {
+        "estado": "BA",
+        "categoria": "beleza_saude",
+        "itens": 350
+      }
+    ],
+    "resultado": [
+      {
+        "estado": "AC",
+        "categoria": "moveis_decoracao",
+        "itens": 12
+      },
+      {
+        "estado": "AL",
+        "categoria": "beleza_saude",
+        "itens": 63
+      },
+      {
+        "estado": "AM",
+        "categoria": "beleza_saude",
+        "itens": 20
+      },
+      {
+        "estado": "AP",
+        "categoria": "beleza_saude",
+        "itens": 10
+      },
+      {
+        "estado": "BA",
+        "categoria": "beleza_saude",
+        "itens": 350
+      },
+      {
+        "estado": "CE",
+        "categoria": "beleza_saude",
+        "itens": 167
+      },
+      {
+        "estado": "DF",
+        "categoria": "beleza_saude",
+        "itens": 246
+      },
+      {
+        "estado": "ES",
+        "categoria": "cama_mesa_banho",
+        "itens": 225
+      },
+      {
+        "estado": "GO",
+        "categoria": "cama_mesa_banho",
+        "itens": 235
+      },
+      {
+        "estado": "MA",
+        "categoria": "beleza_saude",
+        "itens": 89
+      },
+      {
+        "estado": "MG",
+        "categoria": "cama_mesa_banho",
+        "itens": 1331
+      },
+      {
+        "estado": "MS",
+        "categoria": "esporte_lazer",
+        "itens": 75
+      },
+      {
+        "estado": "MT",
+        "categoria": "beleza_saude",
+        "itens": 90
+      },
+      {
+        "estado": "PA",
+        "categoria": "beleza_saude",
+        "itens": 107
+      },
+      {
+        "estado": "PB",
+        "categoria": "beleza_saude",
+        "itens": 78
+      },
+      {
+        "estado": "PE",
+        "categoria": "beleza_saude",
+        "itens": 240
+      },
+      {
+        "estado": "PI",
+        "categoria": "beleza_saude",
+        "itens": 54
+      },
+      {
+        "estado": "PR",
+        "categoria": "moveis_decoracao",
+        "itens": 520
+      },
+      {
+        "estado": "RJ",
+        "categoria": "cama_mesa_banho",
+        "itens": 1644
+      },
+      {
+        "estado": "RN",
+        "categoria": "beleza_saude",
+        "itens": 58
+      },
+      {
+        "estado": "RO",
+        "categoria": "beleza_saude",
+        "itens": 25
+      },
+      {
+        "estado": "RR",
+        "categoria": "esporte_lazer",
+        "itens": 8
+      },
+      {
+        "estado": "RS",
+        "categoria": "cama_mesa_banho",
+        "itens": 614
+      },
+      {
+        "estado": "SC",
+        "categoria": "esporte_lazer",
+        "itens": 363
+      },
+      {
+        "estado": "SE",
+        "categoria": "beleza_saude",
+        "itens": 40
+      },
+      {
+        "estado": "SP",
+        "categoria": "cama_mesa_banho",
+        "itens": 5235
+      },
+      {
+        "estado": "TO",
+        "categoria": "beleza_saude",
+        "itens": 36
+      }
+    ]
+  }
+]

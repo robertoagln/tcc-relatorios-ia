@@ -1,0 +1,141 @@
+{
+  "data": "2026-12-10T20:09:30.797Z",
+  "maquina": {
+    "cpu": "AMD Ryzen 7 9700X 8-Core Processor             ",
+    "nucleos": 16,
+    "memoria_gb": 31.1,
+    "so": "Windows_NT 10.0.26300",
+    "node": "v26.13.1",
+    "postgres": "PostgreSQL 16.16, compiled by Visual C++ build 1944, 64-bit"
+  },
+  "banco": [
+    {
+      "id": "F01",
+      "ok": true,
+      "linhas": 1,
+      "ms": 3.2
+    },
+    {
+      "id": "F02",
+      "ok": true,
+      "linhas": 1,
+      "ms": 5.6
+    },
+    {
+      "id": "F03",
+      "ok": true,
+      "linhas": 5,
+      "ms": 7.9
+    },
+    {
+      "id": "F04",
+      "ok": true,
+      "linhas": 1,
+      "ms": 4.1
+    },
+    {
+      "id": "F05",
+      "ok": true,
+      "linhas": 1,
+      "ms": 4.9
+    },
+    {
+      "id": "F06",
+      "ok": true,
+      "linhas": 12,
+      "ms": 28.1
+    },
+    {
+      "id": "F07",
+      "ok": true,
+      "linhas": 10,
+      "ms": 200.3
+    },
+    {
+      "id": "M01",
+      "ok": true,
+      "linhas": 1,
+      "ms": 29.3
+    },
+    {
+      "id": "M02",
+      "ok": true,
+      "linhas": 10,
+      "ms": 52.2
+    },
+    {
+      "id": "M03",
+      "ok": true,
+      "linhas": 27,
+      "ms": 276.5
+    },
+    {
+      "id": "M04",
+      "ok": true,
+      "linhas": 8,
+      "ms": 183.4
+    },
+    {
+      "id": "M05",
+      "ok": true,
+      "linhas": 10,
+      "ms": 46.8
+    },
+    {
+      "id": "M06",
+      "ok": true,
+      "linhas": 27,
+      "ms": 59.4
+    },
+    {
+      "id": "M07",
+      "ok": true,
+      "linhas": 1,
+      "ms": 81.6
+    },
+    {
+      "id": "D01",
+      "ok": true,
+      "linhas": 27,
+      "ms": 47.8
+    },
+    {
+      "id": "D02",
+      "ok": true,
+      "linhas": 10,
+      "ms": 52.1
+    },
+    {
+      "id": "D03",
+      "ok": true,
+      "linhas": 27,
+      "ms": 47.4
+    },
+    {
+      "id": "D04",
+      "ok": true,
+      "linhas": 2,
+      "ms": 303.9
+    },
+    {
+      "id": "D05",
+      "ok": true,
+      "linhas": 1,
+      "ms": 250.8
+    },
+    {
+      "id": "D06",
+      "ok": true,
+      "linhas": 27,
+      "ms": 78.3
+    }
+  ],
+  "validacao": {
+    "execucoes": 1000,
+    "media_ms": 0.222,
+    "dp_ms": 0.15,
+    "mediana_ms": 0.191,
+    "min_ms": 0.032,
+    "max_ms": 1.299
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "banco": "PostgreSQL 16, base Brazilian E-Commerce Public Dataset by Olist (pedidos de 2016-09 a 2018-10)",
+  "tabelas": {
+    "orders": {
+      "descricao": "Pedidos. Uma linha por pedido. É o centro do modelo.",
+      "colunas": {
+        "order_id": "Identificador do pedido (chave primária)",
+        "customer_id": "Cliente do pedido (liga com customers.customer_id). Muda a cada pedido, não identifica a pessoa",
+        "order_status": "Situação do pedido: delivered (entregue), shipped (enviado), canceled (cancelado), unavailable (indisponível), invoiced (faturado), processing (em processamento), created (criado), approved (aprovado)",
+        "order_purchase_timestamp": "Data e hora da compra",
+        "order_approved_at": "Data e hora da aprovação do pagamento",
+        "order_delivered_carrier_date": "Data em que o pedido foi entregue à transportadora",
+        "order_delivered_customer_date": "Data em que o pedido chegou ao cliente (nula se não foi entregue)",
+        "order_estimated_delivery_date": "Data prevista de entrega informada ao cliente"
+      }
+    },
+    "order_items": {
+      "descricao": "Itens de cada pedido. Um pedido pode ter vários itens.",
+      "colunas": {
+        "order_id": "Pedido (liga com orders.order_id)",
+        "order_item_id": "Número sequencial do item dentro do pedido",
+        "product_id": "Produto vendido (liga com products.product_id)",
+        "seller_id": "Vendedor do item (liga com sellers.seller_id)",
+        "shipping_limit_date": "Prazo para o vendedor despachar o item",
+        "price": "Preço do item em reais, sem o frete",
+        "freight_value": "Valor do frete do item em reais"
+      }
+    },
+    "order_payments": {
+      "descricao": "Pagamentos de cada pedido. Um pedido pode ter mais de um pagamento.",
+      "colunas": {
+        "order_id": "Pedido (liga com orders.order_id)",
+        "payment_sequential": "Sequência do pagamento dentro do pedido",
+        "payment_type": "Forma de pagamento: credit_card (cartão de crédito), boleto, voucher, debit_card (cartão de débito), not_defined",
+        "payment_installments": "Número de parcelas",
+        "payment_value": "Valor pago em reais"
+      }
+    },
+    "order_reviews": {
+      "descricao": "Avaliações feitas pelos clientes após a compra.",
+      "colunas": {
+        "review_id": "Identificador da avaliação",
+        "order_id": "Pedido avaliado (liga com orders.order_id)",
+        "review_score": "Nota de 1 a 5",
+        "review_comment_title": "Título do comentário (opcional)",
+        "review_comment_message": "Texto do comentário (opcional)",
+        "review_creation_date": "Data em que a avaliação foi enviada ao cliente",
+        "review_answer_timestamp": "Data em que o cliente respondeu"
+      }
+    },
+    "customers": {
+      "descricao": "Clientes. Uma linha por pedido (customer_id); a pessoa é identificada por customer_unique_id.",
+      "colunas": {
+        "customer_id": "Identificador do cliente no pedido (chave primária)",
+        "customer_unique_id": "Identificador único da pessoa. Usar para contar clientes",
+        "customer_zip_code_prefix": "Cinco primeiros dígitos do CEP",
+        "customer_city": "Cidade do cliente (minúsculas, sem acento)",
+        "customer_state": "Sigla do estado do cliente (UF)"
+      }
+    },
+    "products": {
+      "descricao": "Produtos vendidos.",
+      "colunas": {
+        "product_id": "Identificador do produto (chave primária)",
+        "product_category_name": "Categoria do produto em português (ex.: beleza_saude, cama_mesa_banho)",
+        "product_name_lenght": "Quantidade de caracteres do nome do produto",
+        "product_description_lenght": "Quantidade de caracteres da descrição",
+        "product_photos_qty": "Quantidade de fotos do anúncio",
+        "product_weight_g": "Peso em gramas",
+        "product_length_cm": "Comprimento em centímetros",
+        "product_height_cm": "Altura em centímetros",
+        "product_width_cm": "Largura em centímetros"
+      }
+    },
+    "sellers": {
+      "descricao": "Vendedores (lojistas) do marketplace.",
+      "colunas": {
+        "seller_id": "Identificador do vendedor (chave primária)",
+        "seller_zip_code_prefix": "Cinco primeiros dígitos do CEP",
+        "seller_city": "Cidade do vendedor (minúsculas, sem acento)",
+        "seller_state": "Sigla do estado do vendedor (UF)"
+      }
+    },
+    "category_translation": {
+      "descricao": "Tradução das categorias para o inglês.",
+      "colunas": {
+        "product_category_name": "Categoria em português (liga com products.product_category_name)",
+        "product_category_name_english": "Categoria em inglês"
+      }
+    }
+  },
+  "relacionamentos": [
+    "orders.customer_id = customers.customer_id",
+    "order_items.order_id = orders.order_id",
+    "order_items.product_id = products.product_id",
+    "order_items.seller_id = sellers.seller_id",
+    "order_payments.order_id = orders.order_id",
+    "order_reviews.order_id = orders.order_id",
+    "products.product_category_name = category_translation.product_category_name"
+  ],
+  "sinonimos": {
+    "faturamento, receita, vendas em reais, quanto vendi": "SUM(order_items.price)",
+    "frete": "order_items.freight_value",
+    "cliente, comprador": "customers.customer_unique_id",
+    "pedido, venda, compra": "orders.order_id",
+    "data da compra, data do pedido": "orders.order_purchase_timestamp",
+    "nota, avaliação, satisfação": "order_reviews.review_score",
+    "categoria, tipo de produto": "products.product_category_name",
+    "vendedor, lojista, loja parceira": "sellers.seller_id",
+    "estado, UF, região do cliente": "customers.customer_state",
+    "cartão de crédito": "order_payments.payment_type = 'credit_card'",
+    "parcelas": "order_payments.payment_installments"
+  },
+  "regras_de_negocio": [
+    "Faturamento é a soma de order_items.price (sem frete) e considera apenas pedidos com orders.order_status = 'delivered'.",
+    "Ticket médio é o faturamento dividido pelo número de pedidos entregues distintos (COUNT(DISTINCT orders.order_id)).",
+    "Para contar clientes use COUNT(DISTINCT customers.customer_unique_id), nunca customer_id.",
+    "Contagem de pedidos considera todos os status, a não ser que a pergunta diga entregues, cancelados etc.",
+    "Pedido atrasado é um pedido entregue em que orders.order_delivered_customer_date > orders.order_estimated_delivery_date.",
+    "Tempo de entrega em dias: EXTRACT(EPOCH FROM (orders.order_delivered_customer_date - orders.order_purchase_timestamp)) / 86400, só para pedidos entregues com data de entrega preenchida.",
+    "Quando a pergunta não informa período, considere a base inteira.",
+    "Agrupamentos por mês usam DATE_TRUNC('month', orders.order_purchase_timestamp)."
+  ],
+  "exemplos": [
+    {
+      "pergunta": "Quantos produtos estão cadastrados em cada categoria?",
+      "sql": "SELECT products.product_category_name AS Categoria, COUNT(*) AS Produtos\nFROM products\nGROUP BY products.product_category_name\nORDER BY Produtos DESC"
+    },
+    {
+      "pergunta": "Qual o valor total pago com boleto?",
+      "sql": "SELECT SUM(order_payments.payment_value) AS Total_Boleto\nFROM order_payments\nWHERE order_payments.payment_type = 'boleto'"
+    },
+    {
+      "pergunta": "Quais as 5 cidades com mais vendedores?",
+      "sql": "SELECT sellers.seller_city AS Cidade, COUNT(*) AS Vendedores\nFROM sellers\nGROUP BY sellers.seller_city\nORDER BY Vendedores DESC\nLIMIT 5"
+    },
+    {
+      "pergunta": "Qual foi o faturamento por estado do vendedor em 2018?",
+      "sql": "SELECT sellers.seller_state AS Estado, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN sellers\nON sellers.seller_id = order_items.seller_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_purchase_timestamp >= '2018-01-01'\nAND orders.order_purchase_timestamp < '2019-01-01'\nGROUP BY sellers.seller_state\nORDER BY Faturamento DESC"
+    },
+    {
+      "pergunta": "Qual o percentual de pedidos cancelados?",
+      "sql": "SELECT ROUND(100.0 * SUM(CASE WHEN orders.order_status = 'canceled' THEN 1 ELSE 0 END) / COUNT(*), 2) AS Percentual_Cancelados\nFROM orders"
+    },
+    {
+      "versao": 2,
+      "pergunta": "Qual é o vendedor que mais faturou em cada estado?",
+      "sql": "SELECT Estado, Vendedor, Faturamento\nFROM (\nSELECT sellers.seller_state AS Estado, sellers.seller_id AS Vendedor, SUM(order_items.price) AS Faturamento, RANK() OVER (PARTITION BY sellers.seller_state ORDER BY SUM(order_items.price) DESC) AS Posicao\nFROM order_items\nINNER JOIN orders ON orders.order_id = order_items.order_id\nINNER JOIN sellers ON sellers.seller_id = order_items.seller_id\nWHERE orders.order_status = 'delivered'\nGROUP BY sellers.seller_state, sellers.seller_id\n) ranking\nWHERE Posicao = 1\nORDER BY Estado"
+    }
+  ]
+}

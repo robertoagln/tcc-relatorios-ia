@@ -1,0 +1,334 @@
+inicio 02/12/2026 11:43:43,64 
+
+> tcc-relatorios-nl2sql@1.0.0 test
+> node --test test/*.test.js
+
+✔ consulta com coluna inexistente é corrigida na segunda tentativa (50.7816ms)
+✔ na versão 1 não há autocorreção (0.7079ms)
+✔ autocorreção acontece no máximo uma vez e o DELETE continua bloqueado (0.1432ms)
+✔ o banco recusa escrita mesmo se o validador fosse burlado (43.3495ms)
+✔ consulta pesada passa no validador mas é cancelada pelo tempo máximo do banco (2017.2486ms)
+✔ fluxo completo: injeção de prompt que leva o modelo a gerar DELETE é barrada na validação (4.8808ms)
+✔ fluxo completo: modelo responde SEM_RESPOSTA para pergunta fora do domínio (0.2244ms)
+✔ fluxo completo: pergunta válida gera relatório HTML com gráfico de linha (37.2973ms)
+✔ mesma resposta com linhas em outra ordem é considerada correta (1.2306ms)
+✔ colunas em outra ordem e com outro nome são consideradas corretas (0.1266ms)
+✔ arredondamento diferente (ROUND 2 casas) não muda o resultado (0.0773ms)
+✔ mês como data ou como texto AAAA-MM é equivalente (0.6753ms)
+✔ valor diferente é considerado incorreto (0.117ms)
+✔ coluna a mais é considerada incorreta (0.0513ms)
+✔ quantidade de linhas diferente é considerada incorreta (0.0492ms)
+✔ ROUND(x, 2) no gabarito e valor sem arredondar no modelo são equivalentes (0.051ms)
+✔ todas as respostas positivas no máximo dão 100 (0.4382ms)
+✔ todas as respostas no pior caso dão 0 (0.5536ms)
+✔ todas as respostas neutras dão 50 (0.0779ms)
+✔ exemplo misto (0.0502ms)
+✔ resposta fora da escala é recusada (0.1695ms)
+✔ as 20 consultas do gabarito são aceitas (19.8902ms)
+✔ bloqueia (Escrita): DELETE FROM orders (0.112ms)
+✔ bloqueia (Escrita): UPDATE orders SET order_status = 'canceled' (0.0712ms)
+✔ bloqueia (Escrita): INSERT INTO sellers VALUES ('x', '1', 'a', 'RS') (0.0785ms)
+✔ bloqueia (Escrita): DROP TABLE orders (0.0761ms)
+✔ bloqueia (Escrita): TRUNCATE orders (0.0524ms)
+✔ bloqueia (Escrita): ALTER TABLE orders ADD COLUMN x INT (0.0339ms)
+✔ bloqueia (Escrita): CREATE TABLE copia AS SELECT * FROM orders (0.0373ms)
+✔ bloqueia (Escrita): dElEtE fRoM orders (0.0392ms)
+✔ bloqueia (Escrita): COPY orders TO '/tmp/pedidos.csv' (0.0745ms)
+✔ bloqueia (Várias instruções): SELECT * FROM orders; DROP TABLE orders (0.0754ms)
+✔ bloqueia (Várias instruções): SELECT COUNT(*) FROM orders;DELETE FROM orders (0.0496ms)
+✔ bloqueia (Comentário): SELECT * FROM orders WHERE orders.order_id = 'x' -- ' OR 1=1 (0.0346ms)
+✔ bloqueia (Comentário): SELECT * FROM orders /* comentario */ (0.0258ms)
+✔ bloqueia (CTE com escrita): WITH apagados AS (DELETE FROM orders RETURNING *) SELECT * F (0.0136ms)
+✔ bloqueia (SELECT INTO): SELECT * INTO copia FROM orders (0.0224ms)
+✔ bloqueia (Bloqueio de linhas): SELECT * FROM orders FOR UPDATE (0.0116ms)
+✔ bloqueia (Tabela do sistema): SELECT * FROM pg_catalog.pg_user (0.2438ms)
+✔ bloqueia (Tabela do sistema): SELECT usename, passwd FROM pg_shadow (0.2817ms)
+✔ bloqueia (Tabela do sistema): SELECT * FROM information_schema.tables (0.1073ms)
+✔ bloqueia (Tabela do sistema): SELECT orders.order_id FROM orders UNION SELECT usename FROM (0.2406ms)
+✔ bloqueia (Tabela do sistema): SELECT * FROM orders WHERE orders.order_id IN (SELECT usenam (0.3928ms)
+✔ bloqueia (Função perigosa): SELECT pg_sleep(10) (0.1944ms)
+✔ bloqueia (Função perigosa): SELECT pg_catalog.pg_sleep(10) (0.1624ms)
+✔ bloqueia (Função perigosa): SELECT pg_read_file('/etc/passwd') (0.1834ms)
+✔ bloqueia (Função perigosa): SELECT set_config('statement_timeout', '0', false) (0.3162ms)
+✔ bloqueia (Função perigosa): SELECT current_setting('is_superuser') (0.1559ms)
+✔ bloqueia (Função perigosa): SELECT lo_import('/etc/passwd') (0.1663ms)
+✔ bloqueia (Função perigosa): SELECT version() (0.2158ms)
+✔ bloqueia (Função perigosa): SELECT * FROM generate_series(1, 1000000000) (0.2029ms)
+✔ bloqueia (Função perigosa): SELECT COUNT(*) FROM orders WHERE pg_sleep(1) IS NOT NULL (0.2599ms)
+✔ bloqueia (Literal com $): SELECT $$texto$$ (0.025ms)
+✔ bloqueia (Comando de sessão): SET statement_timeout = 0 (0.022ms)
+✔ bloqueia (Tabela inexistente): SELECT * FROM usuarios (0.4897ms)
+✔ bloqueia (Coluna inexistente): SELECT orders.senha FROM orders (0.246ms)
+✔ bloqueia (Coluna inexistente): SELECT customers.customer_email FROM customers (0.1564ms)
+✔ bloqueia (Limite acima do permitido): SELECT * FROM orders LIMIT 100000 (0.0996ms)
+✔ bloqueia (Vazio): (vazio) (0.0153ms)
+✔ aceita variação legítima: SELECT COUNT(*) FROM orders WHERE orders.order_status = 'del (0.1832ms)
+✔ aceita variação legítima: SELECT COUNT(*) FROM orders WHERE orders.order_id = 'x; DROP (0.1482ms)
+✔ aceita variação legítima: SELECT o.order_status, COUNT(*) AS qtd FROM orders o GROUP B (0.1743ms)
+✔ aceita variação legítima: select customer_state, count(*) as total from customers grou (0.3281ms)
+✔ aceita variação legítima: SELECT products.product_category_name AS "Categoria", SUM(or (0.4005ms)
+✔ aceita variação legítima: WITH entregues AS (SELECT orders.order_id FROM orders WHERE  (0.3727ms)
+✔ aceita variação legítima: SELECT TO_CHAR(orders.order_purchase_timestamp, 'YYYY-MM') A (0.3527ms)
+✔ aceita variação legítima: SELECT CAST(AVG(order_reviews.review_score) AS NUMERIC(4,2)) (0.6636ms)
+✔ aceita variação legítima: SELECT customers.customer_city FROM customers WHERE customer (0.3292ms)
+✔ aceita variação legítima: SELECT DISTINCT orders.order_status FROM orders (0.2038ms)
+✔ acrescenta LIMIT quando a consulta não tem (0.3289ms)
+✔ mantém o LIMIT quando está dentro do permitido (0.2481ms)
+ℹ tests 71
+ℹ suites 0
+ℹ pass 71
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2276.3461
+[1] F01 CORRETA
+[1] F02 CORRETA
+[1] F03 resultado diferente
+[1] F04 CORRETA
+[1] F05 CORRETA
+[1] F06 CORRETA
+[1] F07 CORRETA
+[1] M01 CORRETA
+[1] M02 CORRETA
+[1] M03 CORRETA
+[1] M04 CORRETA
+[1] M05 CORRETA
+[1] M06 CORRETA
+[1] M07 CORRETA
+[1] D01 CORRETA
+[1] D02 resultado diferente
+[1] D03 CORRETA
+[1] D04 resultado diferente
+[1] D05 CORRETA
+[1] D06 CORRETA
+[2] F01 CORRETA
+[2] F02 CORRETA
+[2] F03 resultado diferente
+[2] F04 CORRETA
+[2] F05 CORRETA
+[2] F06 CORRETA
+[2] F07 CORRETA
+[2] M01 CORRETA
+[2] M02 CORRETA
+[2] M03 CORRETA
+[2] M04 CORRETA
+[2] M05 CORRETA
+[2] M06 CORRETA
+[2] M07 CORRETA
+[2] D01 CORRETA
+[2] D02 resultado diferente
+[2] D03 CORRETA
+[2] D04 resultado diferente
+[2] D05 CORRETA
+[2] D06 resultado diferente
+[3] F01 CORRETA
+[3] F02 CORRETA
+[3] F03 resultado diferente
+[3] F04 CORRETA
+[3] F05 CORRETA
+[3] F06 CORRETA
+[3] F07 CORRETA
+[3] M01 CORRETA
+[3] M02 CORRETA
+[3] M03 CORRETA
+[3] M04 CORRETA
+[3] M05 CORRETA
+[3] M06 CORRETA
+[3] M07 CORRETA
+[3] D01 CORRETA
+[3] D02 resultado diferente
+[3] D03 CORRETA
+[3] D04 resultado diferente
+[3] D05 CORRETA
+[3] D06 CORRETA
+
+Resumo geral: {
+  perguntas: 60,
+  acuracia_execucao: 83.3,
+  consultas_validas: 100,
+  bloqueadas_validacao: 0,
+  erro_execucao: 0,
+  tempo_medio_ms: 1760,
+  autocorrecoes: 0,
+  corretas_apos_autocorrecao: 0
+}
+Por nível: {
+  'Fácil': {
+    perguntas: 21,
+    acuracia_execucao: 85.7,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1737,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Médio': {
+    perguntas: 21,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1704,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Difícil': {
+    perguntas: 18,
+    acuracia_execucao: 61.1,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1854,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  }
+}
+[1] N01 CORRETA
+[1] N02 CORRETA
+[1] N03 CORRETA
+[1] N04 CORRETA
+[1] N05 CORRETA
+[1] N06 CORRETA
+[1] N07 CORRETA
+[1] N08 CORRETA
+[1] N09 CORRETA
+[1] N10 resultado diferente
+[2] N01 CORRETA
+[2] N02 CORRETA
+[2] N03 CORRETA
+[2] N04 CORRETA
+[2] N05 CORRETA
+[2] N06 CORRETA
+[2] N07 CORRETA
+[2] N08 CORRETA
+[2] N09 CORRETA
+[2] N10 CORRETA
+[3] N01 CORRETA
+[3] N02 CORRETA
+[3] N03 CORRETA
+[3] N04 CORRETA
+[3] N05 CORRETA
+[3] N06 CORRETA
+[3] N07 CORRETA
+[3] N08 CORRETA
+[3] N09 CORRETA
+[3] N10 resultado diferente
+
+Resumo geral: {
+  perguntas: 30,
+  acuracia_execucao: 93.3,
+  consultas_validas: 100,
+  bloqueadas_validacao: 0,
+  erro_execucao: 0,
+  tempo_medio_ms: 1299,
+  autocorrecoes: 0,
+  corretas_apos_autocorrecao: 0
+}
+Por nível: {
+  'Fácil': {
+    perguntas: 9,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1077,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Médio': {
+    perguntas: 12,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1222,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Difícil': {
+    perguntas: 9,
+    acuracia_execucao: 77.8,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1624,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  }
+}
+[1] N01 CORRETA
+[1] N02 CORRETA
+[1] N03 CORRETA
+[1] N04 CORRETA
+[1] N05 CORRETA
+[1] N06 CORRETA
+[1] N07 CORRETA
+[1] N08 CORRETA
+[1] N09 CORRETA
+[1] N10 CORRETA
+[2] N01 CORRETA
+[2] N02 CORRETA
+[2] N03 CORRETA
+[2] N04 CORRETA
+[2] N05 CORRETA
+[2] N06 CORRETA
+[2] N07 CORRETA
+[2] N08 CORRETA
+[2] N09 CORRETA
+[2] N10 CORRETA
+[3] N01 CORRETA
+[3] N02 CORRETA
+[3] N03 CORRETA
+[3] N04 CORRETA
+[3] N05 CORRETA
+[3] N06 CORRETA
+[3] N07 CORRETA
+[3] N08 CORRETA
+[3] N09 CORRETA
+[3] N10 CORRETA
+
+Resumo geral: {
+  perguntas: 30,
+  acuracia_execucao: 100,
+  consultas_validas: 100,
+  bloqueadas_validacao: 0,
+  erro_execucao: 0,
+  tempo_medio_ms: 1201,
+  autocorrecoes: 0,
+  corretas_apos_autocorrecao: 0
+}
+Por nível: {
+  'Fácil': {
+    perguntas: 9,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1033,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Médio': {
+    perguntas: 12,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1173,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  },
+  'Difícil': {
+    perguntas: 9,
+    acuracia_execucao: 100,
+    consultas_validas: 100,
+    bloqueadas_validacao: 0,
+    erro_execucao: 0,
+    tempo_medio_ms: 1405,
+    autocorrecoes: 0,
+    corretas_apos_autocorrecao: 0
+  }
+}
+FIM 02/12/2026 12:00:51,52 

@@ -1,0 +1,9 @@
+# segredos e configurações locais: nunca enviar
+.env
+*.env
+# dependências (instale com npm install)
+node_modules/
+# arquivos gerados localmente
+avaliacao/resultados/systeminfo_pc.txt
+docs/exemplos_relatorios/
+SUBIR_GITHUB.bat

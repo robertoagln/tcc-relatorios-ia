@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relatórios em linguagem natural</title>
+<style>
+  :root {
+    --tinta: #14213d;      /* faixa superior e títulos */
+    --tinta-2: #23345a;
+    --fundo: #f3f5f8;
+    --papel: #ffffff;
+    --texto: #1c2433;
+    --suave: #5d6878;
+    --borda: #dde2ea;
+    --azul: #1f5fbf;
+    --acao: #b9541a;       /* botão principal */
+    --acao-escuro: #9c4614;
+    --erro: #a33a2b;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color: var(--texto); background: var(--fundo); line-height: 1.45; }
+  button, textarea { font: inherit; }
+  :focus-visible { outline: 3px solid #8fb4ef; outline-offset: 2px; }
+
+  /* Faixa superior: a pergunta é o centro da página */
+  .topo { background: var(--tinta); color: #fff; }
+  .topo .faixa { max-width: 1180px; margin: 0 auto; padding: 18px 24px 26px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: .95rem; color: #c9d3e3; }
+  .marca svg { flex: none; }
+  .topo h1 { font-size: 1.75rem; line-height: 1.2; margin: 22px 0 14px; font-weight: 650; letter-spacing: -.01em; }
+  form { display: flex; gap: 10px; background: var(--papel); border-radius: 12px; padding: 8px; box-shadow: 0 6px 24px rgba(5, 12, 30, .35); }
+  textarea { flex: 1; min-height: 52px; max-height: 160px; resize: vertical; padding: 12px 14px; border: 0; border-radius: 8px; color: var(--texto); font-size: 1.05rem; background: transparent; }
+  textarea:focus-visible { outline: none; }
+  form:focus-within { box-shadow: 0 0 0 3px #8fb4ef, 0 6px 24px rgba(5, 12, 30, .35); }
+  #enviar { padding: 0 24px; border: 0; border-radius: 8px; background: var(--acao); color: #fff; font-weight: 650; cursor: pointer; white-space: nowrap; }
+  #enviar:hover { background: var(--acao-escuro); }
+  #enviar:disabled { opacity: .65; cursor: default; }
+  .exemplos-topo { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+  .exemplos-topo span { color: #9fb0cc; font-size: .85rem; margin-right: 2px; }
+  .exemplos-topo button { background: var(--tinta-2); color: #e4eaf4; border: 1px solid #34487a; border-radius: 999px; padding: 5px 13px; font-size: .85rem; cursor: pointer; }
+  .exemplos-topo button:hover { background: #2d4372; border-color: #5a73aa; }
+
+  /* Corpo: lateral com apoio e área do relatório */
+  .corpo { max-width: 1180px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 290px 1fr; gap: 24px; align-items: start; }
+  aside { display: flex; flex-direction: column; gap: 16px; }
+  .bloco { background: var(--papel); border: 1px solid var(--borda); border-radius: 10px; padding: 16px 18px; }
+  .bloco h2 { font-size: .95rem; margin: 0 0 10px; color: var(--tinta); }
+  .bloco p { margin: 0; font-size: .9rem; color: var(--suave); }
+  #historico { display: flex; flex-direction: column; gap: 2px; margin: 0 -8px; }
+  #historico button { text-align: left; background: none; border: 0; border-radius: 6px; padding: 7px 8px; font-size: .9rem; color: var(--texto); cursor: pointer; }
+  #historico button:hover { background: #eef3fb; color: var(--azul); }
+  .temas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .temas li { font-size: .88rem; color: var(--suave); padding-left: 12px; border-left: 3px solid #c9d7ef; }
+  .temas b { display: block; color: var(--texto); font-weight: 600; font-size: .9rem; }
+  .base { background: #e9eef6; border-color: #d3dceb; }
+  .base strong { display: block; font-size: 1.5rem; color: var(--tinta); line-height: 1.1; margin-bottom: 4px; }
+
+  main { min-width: 0; }
+  #status { color: var(--suave); min-height: 1.4em; margin-bottom: 10px; }
+  #status.carregando::before { content: ""; display: inline-block; width: 13px; height: 13px; margin-right: 9px; vertical-align: -2px; border: 2px solid var(--borda); border-top-color: var(--azul); border-radius: 50%; animation: gira .8s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+  #status.erro { color: var(--erro); background: #fbefed; border: 1px solid #f0d2cc; border-radius: 10px; padding: 12px 14px; }
+  .resultado { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .resultado a { color: var(--azul); font-size: .9rem; text-decoration: none; }
+  .resultado a:hover { text-decoration: underline; }
+  details { margin: 0 0 12px; color: var(--suave); font-size: .9rem; }
+  summary { cursor: pointer; }
+  pre { background: var(--papel); border: 1px solid var(--borda); padding: 12px; border-radius: 8px; overflow-x: auto; font-size: .85rem; color: var(--texto); }
+  iframe { width: 100%; height: 760px; border: 1px solid var(--borda); border-radius: 12px; background: #fff; display: none; box-shadow: 0 1px 3px rgba(20, 33, 61, .06); }
+
+  /* Antes da primeira pergunta: convite para começar */
+  .vazio { background: var(--papel); border: 1px dashed #c5cedc; border-radius: 12px; padding: 28px; }
+  .vazio h2 { margin: 0 0 6px; font-size: 1.2rem; color: var(--tinta); }
+  .vazio > p { margin: 0 0 20px; color: var(--suave); max-width: 60ch; }
+  .sugestoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .sugestoes button { text-align: left; background: #f7f9fc; border: 1px solid var(--borda); border-radius: 10px; padding: 14px; cursor: pointer; color: var(--texto); display: flex; flex-direction: column; gap: 8px; }
+  .sugestoes button:hover { border-color: var(--azul); background: #f0f5fd; }
+  .sugestoes b { font-weight: 600; font-size: .95rem; }
+  .sugestoes span { font-size: .82rem; color: var(--suave); }
+  .sugestoes svg { color: var(--azul); }
+
+  @media (max-width: 900px) {
+    .corpo { grid-template-columns: 1fr; }
+    aside { order: 2; }
+    .sugestoes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .topo h1 { font-size: 1.35rem; }
+    form { flex-direction: column; }
+    #enviar { padding: 12px; }
+    .corpo { padding: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #status.carregando::before { animation: none; } }
+</style>
+</head>
+<body>
+<header class="topo">
+  <div class="faixa">
+    <div class="marca">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1" fill="#e0782f"/><rect x="10" y="7" width="4" height="14" rx="1" fill="#8fb4ef"/><rect x="17" y="3" width="4" height="18" rx="1" fill="#c9d3e3"/></svg>
+      Relatórios em linguagem natural
+    </div>
+    <h1>O que você quer saber sobre as vendas da loja?</h1>
+    <form id="form">
+      <textarea id="pergunta" maxlength="500" placeholder="Escreva sua pergunta. Ex.: Quais categorias mais faturaram em 2018?" required aria-label="Sua pergunta"></textarea>
+      <button id="enviar" type="submit">Gerar relatório</button>
+    </form>
+    <div class="exemplos-topo" id="exemplos"><span>Experimente:</span></div>
+  </div>
+</header>
+
+<div class="corpo">
+  <aside>
+    <section class="bloco" id="bloco-historico" hidden>
+      <h2>Perguntas recentes</h2>
+      <div id="historico"></div>
+    </section>
+    <section class="bloco" id="ajuda">
+      <h2>O que posso perguntar?</h2>
+      <ul class="temas">
+        <li><b>Pedidos</b>quantidade, status, datas de compra e entrega, atrasos</li>
+        <li><b>Vendas</b>faturamento, ticket médio, itens vendidos, preços e frete</li>
+        <li><b>Pagamentos</b>cartão, boleto, voucher e número de parcelas</li>
+        <li><b>Avaliações</b>notas de 1 a 5 dadas pelos clientes</li>
+        <li><b>Clientes e vendedores</b>cidade e estado</li>
+        <li><b>Produtos</b>categorias. A base não guarda o nome dos produtos, só um código</li>
+      </ul>
+    </section>
+    <section class="bloco base">
+      <strong>99.441 pedidos</strong>
+      <p>Base pública da Olist, de setembro de 2016 a outubro de 2018. Diga o período na pergunta (por exemplo, "em 2018") para não considerar a base inteira.</p>
+      <p style="margin-top:8px">O sistema só lê os dados: nenhuma pergunta altera o banco.</p>
+    </section>
+  </aside>
+
+  <main>
+    <div id="status" role="status"></div>
+    <details id="erro-detalhe" hidden><summary>Detalhes técnicos</summary><pre id="erro-texto"></pre></details>
+    <div class="resultado" id="resultado" hidden>
+      <details id="det"><summary>Como o sistema entendeu a pergunta (SQL)</summary><pre id="sql"></pre></details>
+      <a id="nova-aba" href="#" target="_blank" rel="noopener">Abrir o relatório em outra aba</a>
+    </div>
+    <iframe id="relatorio" title="Relatório gerado" sandbox="allow-scripts allow-downloads"></iframe>
+
+    <section class="vazio" id="vazio">
+      <h2>Faça uma pergunta para ver o relatório aqui</h2>
+      <p>O sistema transforma a pergunta em uma consulta ao banco, confere se ela é segura e monta um relatório com número, gráfico ou tabela, conforme o resultado.</p>
+      <div class="sugestoes" id="sugestoes"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+  var exemplos = ['Quantos pedidos foram cancelados?', 'Quais as 5 cidades com mais clientes?', 'Qual o valor médio das compras pagas no boleto?', 'Qual mês de 2017 teve mais pedidos?'];
+  var sugestoes = [
+    { p: 'Qual foi o faturamento total em 2017?', d: 'Vira um indicador com o valor', i: '<path d="M4 20h16M7 16V9m5 7V5m5 11v-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>' },
+    { p: 'Qual foi o faturamento de cada mês de 2018?', d: 'Vira um gráfico de linha', i: '<path d="M3 17l5-6 4 3 6-8 3 3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' },
+    { p: 'Quais são as dez categorias de produto que mais faturaram?', d: 'Vira um gráfico de barras', i: '<path d="M4 6h12M4 12h16M4 18h8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>' }
+  ];
+  var campo = document.getElementById('pergunta');
+  function botoes(caixa, lista) {
+    Array.prototype.slice.call(caixa.querySelectorAll('button')).forEach(function (b) { b.remove(); });
+    lista.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = t;
+      b.onclick = function () { campo.value = t; campo.focus(); };
+      caixa.appendChild(b);
+    });
+  }
+  botoes(document.getElementById('exemplos'), exemplos);
+  sugestoes.forEach(function (s) {
+    var b = document.createElement('button'); b.type = 'button';
+    b.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">' + s.i + '</svg><b></b><span></span>';
+    b.querySelector('b').textContent = s.p; b.querySelector('span').textContent = s.d;
+    b.onclick = function () { campo.value = s.p; document.getElementById('form').requestSubmit(); };
+    document.getElementById('sugestoes').appendChild(b);
+  });
+  // Histórico das últimas perguntas, guardado só neste navegador
+  function lerHistorico() { try { return JSON.parse(localStorage.getItem('historico') || '[]'); } catch (e) { return []; } }
+  function mostrarHistorico() {
+    var h = lerHistorico();
+    document.getElementById('bloco-historico').hidden = h.length === 0;
+    botoes(document.getElementById('historico'), h);
+  }
+  function guardar(p) {
+    var h = lerHistorico().filter(function (x) { return x !== p; }); h.unshift(p);
+    try { localStorage.setItem('historico', JSON.stringify(h.slice(0, 8))); } catch (e) { /* sem histórico */ }
+    mostrarHistorico();
+  }
+  mostrarHistorico();
+  // Enter envia; Shift+Enter quebra a linha
+  campo.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); document.getElementById('form').requestSubmit(); }
+  });
+  // Mensagens para o lojista, por etapa em que houve a falha (o detalhe técnico fica recolhido)
+  var mensagens = {
+    llm: 'Não consegui transformar essa pergunta em uma consulta com os dados da loja. Tente reformular, por exemplo dizendo o período ou o que quer comparar. Veja também "O que posso perguntar?".',
+    validacao: 'A consulta gerada não passou na verificação de segurança e por isso não foi executada. Tente reformular a pergunta.',
+    execucao: 'A consulta demorou demais ou deu erro no banco. Tente uma pergunta mais específica, por exemplo com um período menor.'
+  };
+  document.getElementById('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var status = document.getElementById('status'), botao = document.getElementById('enviar');
+    var quadro = document.getElementById('relatorio'), det = document.getElementById('det');
+    var resultado = document.getElementById('resultado'), errDet = document.getElementById('erro-detalhe');
+    var inicio = Date.now();
+    document.getElementById('vazio').hidden = true;
+    status.className = 'carregando'; status.textContent = 'Gerando a consulta e o relatório...';
+    var relogio = setInterval(function () { status.textContent = 'Gerando a consulta e o relatório... ' + Math.round((Date.now() - inicio) / 1000) + ' s'; }, 1000);
+    botao.disabled = true; quadro.style.display = 'none'; resultado.hidden = true; errDet.hidden = true;
+    try {
+      var r = await fetch('/api/perguntar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pergunta: campo.value }) });
+      var d = await r.json();
+      if (d.sql) { document.getElementById('sql').textContent = d.sql; det.open = false; resultado.hidden = false; }
+      document.getElementById('nova-aba').hidden = !d.ok;
+      if (!d.ok) {
+        status.className = 'erro'; status.textContent = mensagens[d.etapa] || d.motivo || 'Não foi possível gerar o relatório.';
+        if (d.motivo && mensagens[d.etapa]) { document.getElementById('erro-texto').textContent = d.motivo; errDet.hidden = false; }
+        return;
+      }
+      guardar(campo.value.trim());
+      status.className = '';
+      status.textContent = d.linhas + ' linha(s) encontradas em ' + ((Date.now() - inicio) / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' s.';
+      document.getElementById('nova-aba').href = d.relatorio;
+      // Cria um quadro novo a cada relatório: reaproveitar o anterior às vezes deixava a área em branco no navegador
+      var novo = document.createElement('iframe');
+      novo.id = 'relatorio'; novo.title = 'Relatório gerado';
+      novo.setAttribute('sandbox', 'allow-scripts allow-downloads');
+      novo.style.display = 'block';
+      novo.src = d.relatorio;
+      quadro.replaceWith(novo);
+    } catch (err) {
+      status.className = 'erro'; status.textContent = 'Erro de comunicação com o servidor. Confira se o sistema está aberto.';
+    } finally { clearInterval(relogio); botao.disabled = false; if (status.className === 'carregando') status.className = ''; }
+  });
+  // O relatório avisa a própria altura, e o quadro se ajusta para não ter rolagem dupla
+  window.addEventListener('message', function (e) {
+    var quadro = document.getElementById('relatorio');
+    if (e.source === quadro.contentWindow && e.data && e.data.alturaRelatorio) quadro.style.height = Math.max(300, e.data.alturaRelatorio + 4) + 'px';
+  });
+</script>
+</body>
+</html>

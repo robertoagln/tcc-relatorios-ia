@@ -1,0 +1,142 @@
+[
+  {
+    "id": "F01",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram feitos no total?",
+    "exige": "Contagem em uma tabela",
+    "sql_referencia": "SELECT COUNT(*) AS Total_Pedidos\nFROM orders"
+  },
+  {
+    "id": "F02",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram entregues?",
+    "exige": "Contagem com filtro",
+    "sql_referencia": "SELECT COUNT(*) AS Pedidos_Entregues\nFROM orders\nWHERE orders.order_status = 'delivered'"
+  },
+  {
+    "id": "F03",
+    "nivel": "Fácil",
+    "pergunta": "Quais são as formas de pagamento mais usadas?",
+    "exige": "Agrupamento e contagem",
+    "sql_referencia": "SELECT order_payments.payment_type AS Forma_Pagamento, COUNT(*) AS Quantidade\nFROM order_payments\nGROUP BY order_payments.payment_type\nORDER BY Quantidade DESC"
+  },
+  {
+    "id": "F04",
+    "nivel": "Fácil",
+    "pergunta": "Qual é a nota média das avaliações dos clientes?",
+    "exige": "Média simples",
+    "sql_referencia": "SELECT ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media\nFROM order_reviews"
+  },
+  {
+    "id": "F05",
+    "nivel": "Fácil",
+    "pergunta": "Quantos clientes diferentes já compraram na loja?",
+    "exige": "Contagem distinta (regra do cliente único)",
+    "sql_referencia": "SELECT COUNT(DISTINCT customers.customer_unique_id) AS Clientes\nFROM customers"
+  },
+  {
+    "id": "F06",
+    "nivel": "Fácil",
+    "pergunta": "Quantos pedidos foram feitos em cada mês de 2017?",
+    "exige": "Filtro de data e agrupamento por mês",
+    "sql_referencia": "SELECT DATE_TRUNC('month', orders.order_purchase_timestamp) AS Mes, COUNT(*) AS Pedidos\nFROM orders\nWHERE orders.order_purchase_timestamp >= '2017-01-01'\nAND orders.order_purchase_timestamp < '2018-01-01'\nGROUP BY Mes\nORDER BY Mes"
+  },
+  {
+    "id": "F07",
+    "nivel": "Fácil",
+    "pergunta": "Quais são os 10 estados com mais clientes?",
+    "exige": "Agrupamento, ordenação e limite",
+    "sql_referencia": "SELECT customers.customer_state AS Estado, COUNT(DISTINCT customers.customer_unique_id) AS Clientes\nFROM customers\nGROUP BY customers.customer_state\nORDER BY Clientes DESC\nLIMIT 10"
+  },
+  {
+    "id": "M01",
+    "nivel": "Médio",
+    "pergunta": "Qual foi o faturamento total em 2017?",
+    "exige": "Junção, filtro de status e de data, soma",
+    "sql_referencia": "SELECT SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_purchase_timestamp >= '2017-01-01'\nAND orders.order_purchase_timestamp < '2018-01-01'"
+  },
+  {
+    "id": "M02",
+    "nivel": "Médio",
+    "pergunta": "Quais são as dez categorias de produto que mais faturaram?",
+    "exige": "Junção de três tabelas, agrupamento e ordenação",
+    "sql_referencia": "SELECT products.product_category_name AS Categoria, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nWHERE orders.order_status = 'delivered'\nGROUP BY products.product_category_name\nORDER BY Faturamento DESC\nLIMIT 10"
+  },
+  {
+    "id": "M03",
+    "nivel": "Médio",
+    "pergunta": "Qual é o ticket médio por estado do cliente?",
+    "exige": "Junção de três tabelas e regra de negócio (ticket médio)",
+    "sql_referencia": "SELECT customers.customer_state AS Estado, ROUND(SUM(order_items.price) / COUNT(DISTINCT orders.order_id), 2) AS Ticket_Medio\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nGROUP BY customers.customer_state\nORDER BY Ticket_Medio DESC"
+  },
+  {
+    "id": "M04",
+    "nivel": "Médio",
+    "pergunta": "Qual foi o faturamento de cada mês de 2018?",
+    "exige": "Junção, filtro de data e agrupamento por mês",
+    "sql_referencia": "SELECT DATE_TRUNC('month', orders.order_purchase_timestamp) AS Mes, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_purchase_timestamp >= '2018-01-01'\nAND orders.order_purchase_timestamp < '2019-01-01'\nGROUP BY Mes\nORDER BY Mes"
+  },
+  {
+    "id": "M05",
+    "nivel": "Médio",
+    "pergunta": "Quais são os 10 vendedores que mais faturaram e de qual cidade eles são?",
+    "exige": "Junção de três tabelas, agrupamento por duas colunas",
+    "sql_referencia": "SELECT sellers.seller_id AS Vendedor, sellers.seller_city AS Cidade, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN sellers\nON sellers.seller_id = order_items.seller_id\nWHERE orders.order_status = 'delivered'\nGROUP BY sellers.seller_id, sellers.seller_city\nORDER BY Faturamento DESC\nLIMIT 10"
+  },
+  {
+    "id": "M06",
+    "nivel": "Médio",
+    "pergunta": "Qual é o valor médio do frete por estado do cliente?",
+    "exige": "Junção de três tabelas e média",
+    "sql_referencia": "SELECT customers.customer_state AS Estado, ROUND(AVG(order_items.freight_value), 2) AS Frete_Medio\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nGROUP BY customers.customer_state\nORDER BY Frete_Medio DESC"
+  },
+  {
+    "id": "M07",
+    "nivel": "Médio",
+    "pergunta": "Quantos pedidos foram pagos no cartão de crédito em mais de uma parcela?",
+    "exige": "Dois filtros e contagem distinta",
+    "sql_referencia": "SELECT COUNT(DISTINCT order_payments.order_id) AS Pedidos_Parcelados\nFROM order_payments\nWHERE order_payments.payment_type = 'credit_card'\nAND order_payments.payment_installments > 1"
+  },
+  {
+    "id": "D01",
+    "nivel": "Difícil",
+    "pergunta": "Qual é o percentual de pedidos entregues com atraso em cada estado?",
+    "exige": "Comparação de datas, CASE e percentual",
+    "sql_referencia": "SELECT customers.customer_state AS Estado, ROUND(100.0 * SUM(CASE WHEN orders.order_delivered_customer_date > orders.order_estimated_delivery_date THEN 1 ELSE 0 END) / COUNT(*), 2) AS Percentual_Atraso\nFROM orders\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY customers.customer_state\nORDER BY Percentual_Atraso DESC"
+  },
+  {
+    "id": "D02",
+    "nivel": "Difícil",
+    "pergunta": "Quais categorias de produto têm a pior nota média de avaliação, considerando só as que têm pelo menos 100 avaliações?",
+    "exige": "Junção de três tabelas, HAVING e ordenação crescente",
+    "sql_referencia": "SELECT products.product_category_name AS Categoria, ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media, COUNT(*) AS Avaliacoes\nFROM order_reviews\nINNER JOIN order_items\nON order_items.order_id = order_reviews.order_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nGROUP BY products.product_category_name\nHAVING COUNT(*) >= 100\nORDER BY Nota_Media ASC\nLIMIT 10"
+  },
+  {
+    "id": "D03",
+    "nivel": "Difícil",
+    "pergunta": "Qual é o tempo médio de entrega, em dias, para cada estado?",
+    "exige": "Diferença entre datas e conversão para dias",
+    "sql_referencia": "SELECT customers.customer_state AS Estado, ROUND(AVG(EXTRACT(EPOCH FROM (orders.order_delivered_customer_date - orders.order_purchase_timestamp)) / 86400), 1) AS Dias_Entrega\nFROM orders\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY customers.customer_state\nORDER BY Dias_Entrega DESC"
+  },
+  {
+    "id": "D04",
+    "nivel": "Difícil",
+    "pergunta": "A nota média dos pedidos entregues com atraso é diferente da nota dos pedidos entregues no prazo?",
+    "exige": "Agrupamento por expressão CASE e junção",
+    "sql_referencia": "SELECT CASE WHEN orders.order_delivered_customer_date > orders.order_estimated_delivery_date THEN 'Com atraso' ELSE 'No prazo' END AS Situacao, ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media, COUNT(*) AS Avaliacoes\nFROM order_reviews\nINNER JOIN orders\nON orders.order_id = order_reviews.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY Situacao"
+  },
+  {
+    "id": "D05",
+    "nivel": "Difícil",
+    "pergunta": "Quantos clientes compraram mais de uma vez?",
+    "exige": "Subconsulta com HAVING e regra do cliente único",
+    "sql_referencia": "SELECT COUNT(*) AS Clientes_Recorrentes\nFROM (\nSELECT customers.customer_unique_id\nFROM customers\nINNER JOIN orders\nON orders.customer_id = customers.customer_id\nGROUP BY customers.customer_unique_id\nHAVING COUNT(DISTINCT orders.order_id) > 1\n) recorrentes"
+  },
+  {
+    "id": "D06",
+    "nivel": "Difícil",
+    "pergunta": "Qual é a categoria de produto mais vendida, em quantidade de itens, em cada estado?",
+    "exige": "Função de janela (RANK) sobre junção de quatro tabelas",
+    "sql_referencia": "SELECT Estado, Categoria, Itens\nFROM (\nSELECT customers.customer_state AS Estado, products.product_category_name AS Categoria, COUNT(*) AS Itens, RANK() OVER (PARTITION BY customers.customer_state ORDER BY COUNT(*) DESC) AS Posicao\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nWHERE products.product_category_name IS NOT NULL\nGROUP BY customers.customer_state, products.product_category_name\n) ranking\nWHERE Posicao = 1\nORDER BY Estado"
+  }
+]

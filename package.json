@@ -1,0 +1,23 @@
+{
+  "name": "tcc-relatorios-nl2sql",
+  "version": "1.0.0",
+  "description": "Protótipo do TCC: geração automática de relatórios em HTML e JavaScript a partir de perguntas em linguagem natural (text-to-SQL com LLM) sobre a base Olist.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "gabarito": "node avaliacao/rodar_gabarito.js",
+    "avaliar": "node avaliacao/avaliar.js",
+    "avaliar:completo": "node avaliacao/avaliar.js --repeticoes 3 && node avaliacao/avaliar.js --sem-curadoria --repeticoes 3 && node avaliacao/resumo_tc.js",
+    "resumo": "node avaliacao/resumo_tc.js",
+    "sus": "node avaliacao/calcular_sus.js"
+  },
+  "author": "Roberto Araujo Giuliani",
+  "license": "MIT",
+  "dependencies": {
+    "chart.js": "^4.6.1",
+    "node-sql-parser": "^5.4.0",
+    "pg": "^8.23.1"
+  }
+}

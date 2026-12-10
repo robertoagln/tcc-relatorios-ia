@@ -1,0 +1,282 @@
+{
+  "modelo": "manual",
+  "curadoria": true,
+  "repeticoes": 1,
+  "data": "2026-11-15T21:52:30.842Z",
+  "geral": {
+    "perguntas": 20,
+    "acuracia_execucao": 100,
+    "consultas_validas": 100,
+    "bloqueadas_validacao": 0,
+    "erro_execucao": 0,
+    "tempo_medio_ms": 81
+  },
+  "por_nivel": {
+    "Fácil": {
+      "perguntas": 7,
+      "acuracia_execucao": 100,
+      "consultas_validas": 100,
+      "bloqueadas_validacao": 0,
+      "erro_execucao": 0,
+      "tempo_medio_ms": 24
+    },
+    "Médio": {
+      "perguntas": 7,
+      "acuracia_execucao": 100,
+      "consultas_validas": 100,
+      "bloqueadas_validacao": 0,
+      "erro_execucao": 0,
+      "tempo_medio_ms": 105
+    },
+    "Difícil": {
+      "perguntas": 6,
+      "acuracia_execucao": 100,
+      "consultas_validas": 100,
+      "bloqueadas_validacao": 0,
+      "erro_execucao": 0,
+      "tempo_medio_ms": 120
+    }
+  },
+  "registros": [
+    {
+      "repeticao": 1,
+      "id": "F01",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT COUNT(*) AS Total_Pedidos\nFROM orders\nLIMIT 1000",
+      "tempo_total_ms": 8,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F02",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT COUNT(*) AS Pedidos_Entregues\nFROM orders\nWHERE orders.order_status = 'delivered'\nLIMIT 1000",
+      "tempo_total_ms": 13,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F03",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT order_payments.payment_type AS Forma_Pagamento, COUNT(*) AS Quantidade\nFROM order_payments\nGROUP BY order_payments.payment_type\nORDER BY Quantidade DESC\nLIMIT 1000",
+      "tempo_total_ms": 11,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F04",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media\nFROM order_reviews\nLIMIT 1000",
+      "tempo_total_ms": 7,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F05",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT COUNT(DISTINCT customers.customer_unique_id) AS Clientes\nFROM customers\nLIMIT 1000",
+      "tempo_total_ms": 9,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F06",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT DATE_TRUNC('month', orders.order_purchase_timestamp) AS Mes, COUNT(*) AS Pedidos\nFROM orders\nWHERE orders.order_purchase_timestamp >= '2017-01-01'\nAND orders.order_purchase_timestamp < '2018-01-01'\nGROUP BY Mes\nORDER BY Mes\nLIMIT 1000",
+      "tempo_total_ms": 8,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "F07",
+      "nivel": "Fácil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT customers.customer_state AS Estado, COUNT(DISTINCT customers.customer_unique_id) AS Clientes\nFROM customers\nGROUP BY customers.customer_state\nORDER BY Clientes DESC\nLIMIT 10",
+      "tempo_total_ms": 109,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M01",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_purchase_timestamp >= '2017-01-01'\nAND orders.order_purchase_timestamp < '2018-01-01'\nLIMIT 1000",
+      "tempo_total_ms": 34,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M02",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT products.product_category_name AS Categoria, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nWHERE orders.order_status = 'delivered'\nGROUP BY products.product_category_name\nORDER BY Faturamento DESC\nLIMIT 10",
+      "tempo_total_ms": 94,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M03",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT customers.customer_state AS Estado, ROUND(SUM(order_items.price) / COUNT(DISTINCT orders.order_id), 2) AS Ticket_Medio\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nGROUP BY customers.customer_state\nORDER BY Ticket_Medio DESC\nLIMIT 1000",
+      "tempo_total_ms": 268,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M04",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT DATE_TRUNC('month', orders.order_purchase_timestamp) AS Mes, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_purchase_timestamp >= '2018-01-01'\nAND orders.order_purchase_timestamp < '2019-01-01'\nGROUP BY Mes\nORDER BY Mes\nLIMIT 1000",
+      "tempo_total_ms": 160,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M05",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT sellers.seller_id AS Vendedor, sellers.seller_city AS Cidade, SUM(order_items.price) AS Faturamento\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN sellers\nON sellers.seller_id = order_items.seller_id\nWHERE orders.order_status = 'delivered'\nGROUP BY sellers.seller_id, sellers.seller_city\nORDER BY Faturamento DESC\nLIMIT 10",
+      "tempo_total_ms": 64,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M06",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT customers.customer_state AS Estado, ROUND(AVG(order_items.freight_value), 2) AS Frete_Medio\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nGROUP BY customers.customer_state\nORDER BY Frete_Medio DESC\nLIMIT 1000",
+      "tempo_total_ms": 84,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "M07",
+      "nivel": "Médio",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT COUNT(DISTINCT order_payments.order_id) AS Pedidos_Parcelados\nFROM order_payments\nWHERE order_payments.payment_type = 'credit_card'\nAND order_payments.payment_installments > 1\nLIMIT 1000",
+      "tempo_total_ms": 32,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D01",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT customers.customer_state AS Estado, ROUND(100.0 * SUM(CASE WHEN orders.order_delivered_customer_date > orders.order_estimated_delivery_date THEN 1 ELSE 0 END) / COUNT(*), 2) AS Percentual_Atraso\nFROM orders\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY customers.customer_state\nORDER BY Percentual_Atraso DESC\nLIMIT 1000",
+      "tempo_total_ms": 48,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D02",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT products.product_category_name AS Categoria, ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media, COUNT(*) AS Avaliacoes\nFROM order_reviews\nINNER JOIN order_items\nON order_items.order_id = order_reviews.order_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nGROUP BY products.product_category_name\nHAVING COUNT(*) >= 100\nORDER BY Nota_Media ASC\nLIMIT 10",
+      "tempo_total_ms": 80,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D03",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT customers.customer_state AS Estado, ROUND(AVG(EXTRACT(EPOCH FROM (orders.order_delivered_customer_date - orders.order_purchase_timestamp)) / 86400), 1) AS Dias_Entrega\nFROM orders\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY customers.customer_state\nORDER BY Dias_Entrega DESC\nLIMIT 1000",
+      "tempo_total_ms": 63,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D04",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT CASE WHEN orders.order_delivered_customer_date > orders.order_estimated_delivery_date THEN 'Com atraso' ELSE 'No prazo' END AS Situacao, ROUND(AVG(order_reviews.review_score), 2) AS Nota_Media, COUNT(*) AS Avaliacoes\nFROM order_reviews\nINNER JOIN orders\nON orders.order_id = order_reviews.order_id\nWHERE orders.order_status = 'delivered'\nAND orders.order_delivered_customer_date IS NOT NULL\nGROUP BY Situacao\nLIMIT 1000",
+      "tempo_total_ms": 248,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D05",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT COUNT(*) AS Clientes_Recorrentes\nFROM (\nSELECT customers.customer_unique_id\nFROM customers\nINNER JOIN orders\nON orders.customer_id = customers.customer_id\nGROUP BY customers.customer_unique_id\nHAVING COUNT(DISTINCT orders.order_id) > 1\n) recorrentes\nLIMIT 1000",
+      "tempo_total_ms": 170,
+      "tempo_llm_ms": 0
+    },
+    {
+      "repeticao": 1,
+      "id": "D06",
+      "nivel": "Difícil",
+      "etapa": "concluido",
+      "executou": true,
+      "correta": true,
+      "motivo": "",
+      "sql": "SELECT Estado, Categoria, Itens\nFROM (\nSELECT customers.customer_state AS Estado, products.product_category_name AS Categoria, COUNT(*) AS Itens, RANK() OVER (PARTITION BY customers.customer_state ORDER BY COUNT(*) DESC) AS Posicao\nFROM order_items\nINNER JOIN orders\nON orders.order_id = order_items.order_id\nINNER JOIN customers\nON customers.customer_id = orders.customer_id\nINNER JOIN products\nON products.product_id = order_items.product_id\nWHERE products.product_category_name IS NOT NULL\nGROUP BY customers.customer_state, products.product_category_name\n) ranking\nWHERE Posicao = 1\nORDER BY Estado\nLIMIT 1000",
+      "tempo_total_ms": 108,
+      "tempo_llm_ms": 0
+    }
+  ]
+}
